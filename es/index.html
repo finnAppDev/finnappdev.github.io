@@ -75,7 +75,6 @@ footer p:first-child a + a { margin-left: 24px; }
 .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 10px; }
 .knopf { display: inline-block; background: var(--terrakotta); color: var(--aufTerrakotta); font-weight: 500;
   text-decoration: none; padding: 14px 21px; border-radius: 99px; }
-.knopf.zwei { background: var(--karte); color: var(--tinte); }
 .android { font-size: 14.5px; }
 .lernen { padding-block: 44px 8px; }
 .kurse { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;
@@ -96,7 +95,6 @@ footer p:first-child a + a { margin-left: 24px; }
 .fotos { display: flex; gap: 18px; }
 .fotos img, video { display: block; width: 220px; height: auto; border-radius: 20px;
   box-shadow: 0 4px 18px #0003; }
-video { scroll-margin: 24px; }
 .schluss { --e: min(calc(100vw / 1080), .62px); position: relative; overflow: hidden;
   height: calc(850 * var(--e)); cursor: pointer; }
 .buehne { position: absolute; left: 50%; top: calc(-380 * var(--e)); width: calc(1080 * var(--e));
@@ -138,7 +136,6 @@ video { scroll-margin: 24px; }
 <p>Aprende islandés, catalán, croata y otros 13 idiomas sin crear una cuenta.</p>
 <div class="knoepfe">
 <a class="knopf" href="https://play.google.com/store/apps/details?id=de.daehnke.cami&amp;hl=es">Disponible en Google Play</a>
-<a class="knopf zwei" href="#video">Ver el vídeo</a>
 </div>
 <p class="android">Para Android 7 o posterior</p>
 </div>
@@ -326,7 +323,7 @@ video { scroll-margin: 24px; }
 </div>
 <div class="fotos">
 <img src="../bilder/es/missionen.webp?v=d227522a2a" width="540" height="960" loading="lazy" alt="Misiones">
-<video id="video" controls preload="none" width="720" height="1280" poster="../video/video_Fxy1qO8TUUM.webp" src="../video/video_Fxy1qO8TUUM.mp4" aria-label="Ver el vídeo"></video>
+<video controls preload="none" width="720" height="1280" poster="../video/video_Fxy1qO8TUUM.webp" src="../video/video_Fxy1qO8TUUM.mp4" aria-label="Ver el vídeo"></video>
 </div>
 </section>
 </div>
@@ -465,8 +462,10 @@ else {
     lauf = requestAnimationFrame(bild);
   };
   tl.zeige(0);
-  new IntersectionObserver((e, b) => { if (e.some(x => x.isIntersecting)) { b.disconnect(); los(); } },
-    { threshold: .6 }).observe(buehne);
+  const genug = x => x.intersectionRect.height
+    >= .8 * Math.min(x.boundingClientRect.height, (x.rootBounds || x.boundingClientRect).height) - 1;
+  new IntersectionObserver((e, b) => { if (genug(e[e.length - 1])) { b.disconnect(); los(); } },
+    { threshold: Array.from({ length: 101 }, (_, i) => i / 100) }).observe(buehne);
   buehne.addEventListener('click', los);
 }
 })();
